@@ -1,37 +1,56 @@
 # Fontana CLI ⛲
 
-AI-powered Git intelligence CLI that helps developers:
-1. Explain git diffs
-2. Generate commit messages
-3. Generate PR summaries
+An elegant, AI-powered Git intelligence CLI that revolutionizes your daily developer workflow. It seamlessly interact with your local LLMs (via Ollama) to autonomously explain differences, generate standard git commit messages, and write Pull Request summaries. 
+
+---
 
 ## 📦 Installation
 
-\`\`\`bash
-npm install -g fontana
-\`\`\`
+Install the package globally using npm:
+
+```bash
+npm install -g fontana-cli
+```
+
+After installation, initialize and verify your setup. Fontana will automatically check if Git and Ollama are installed, and can autonomously install them for you if they are missing!
+
+```bash
+fontana init
+```
+
+---
 
 ## 🚀 Usage
 
-### Explain Diffs
-To get an explanation of the changes in your working directory compared to HEAD:
-\`\`\`bash
+### 🔍 Explain Diffs
+To get an instant explanation of the changes in your working directory compared to HEAD:
+
+```bash
 fontana explain
-\`\`\`
+```
 
-### Generate Commit Messages
-Stage your changes (`git add .`) and run:
-\`\`\`bash
+### 📝 Generate Commit Messages
+Stage your changes and let Fontana propose a conventional commit message. It will interactively ask if you want to apply the commit!
+
+```bash
+git add .
 fontana commit
-\`\`\`
-It will propose a commit message and optionally commit it for you.
+```
 
-### Generate PR Summaries
-To generate a PR title and description based on the differences from your `main` branch:
-\`\`\`bash
+### 🚢 Generate PR Summaries
+To generate a comprehensive PR title and markdown description based on the differences between your current branch and the `main` branch:
+
+```bash
 fontana pr
-\`\`\`
+```
+
+---
 
 ## ⚙️ Configuration
 
-By default, Fontana uses the local Ollama instance (\`http://localhost:11434/api/generate\`) and the \`qwen\` model.
+By default, Fontana intelligently defaults to utilizing your local **Ollama** instance (`http://localhost:11434/api/generate`) and the powerful `qwen2.5-coder:7b` model to ensure complete privacy and zero API costs.
+
+---
+
+## License
+MIT
